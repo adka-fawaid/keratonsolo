@@ -7,3 +7,64 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .side-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-3 font-medium text-slate-200 transition hover:bg-white/10 hover:text-white;
+    }
+
+    .side-link > span {
+        @apply grid size-6 place-items-center text-lg text-slate-300;
+    }
+
+    .side-link-active {
+        @apply bg-[#f0e2bf] text-slate-950 shadow-sm hover:bg-[#f0e2bf] hover:text-slate-950;
+    }
+
+    .side-link-active > span {
+        @apply text-slate-900;
+    }
+}
+
+dialog[data-export-dialog][open] {
+    position: fixed;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
+}
+
+@media print {
+    aside,
+    header,
+    form,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    .print-report {
+        display: block !important;
+    }
+
+    .print-title {
+        display: block !important;
+        margin-bottom: 1rem;
+    }
+
+    .screen-report {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    main {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+}

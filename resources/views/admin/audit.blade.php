@@ -1,0 +1,7 @@
+@extends('layouts.app')
+
+@section('title', 'Audit log')
+
+@section('content')
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="text-lg font-semibold">Aktivitas terbaru</h2><div class="mt-4 space-y-3">@forelse ($logs as $log)<article class="rounded-xl border border-slate-200 p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><p class="font-semibold">{{ $log->description ?? $log->action }}</p><p class="mt-1 text-xs text-slate-500">{{ $log->user?->name ?? 'Sistem' }} · {{ class_basename($log->model_type ?? 'Data') }}{{ $log->model_id ? ' #'.$log->model_id : '' }}</p></div><time class="text-xs text-slate-500">{{ $log->created_at->format('d M Y H:i') }}</time></div>@if ($log->old_values || $log->new_values)<details class="mt-3 text-xs"><summary class="cursor-pointer font-semibold text-blue-800">Lihat perubahan</summary><div class="mt-2 grid gap-3 sm:grid-cols-2"><pre class="overflow-auto rounded-lg bg-slate-50 p-3">{{ json_encode($log->old_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre><pre class="overflow-auto rounded-lg bg-slate-50 p-3">{{ json_encode($log->new_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre></div></details>@endif</article>@empty<p class="py-12 text-center text-sm text-slate-500">Belum ada aktivitas tercatat.</p>@endforelse</div><div class="mt-5">{{ $logs->links() }}</div></section>
+@endsection

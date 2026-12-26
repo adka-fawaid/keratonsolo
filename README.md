@@ -5,6 +5,7 @@ Aplikasi web internal untuk mengelola penjualan tiket Keraton Solo dan laporan k
 ## Fitur aplikasi
 
 - Kasir mencatat penjualan dan dapat mencari transaksi lama berdasarkan tanggal atau invoice untuk dikoreksi.
+- Setiap browser profile menyimpan satu akun aktif. Halaman `/login` bisa dipakai untuk berpindah akun; admin dan kasir yang dipakai bersamaan perlu browser profile atau perangkat terpisah.
 - Admin melihat dashboard keuangan yang memperbarui data secara otomatis.
 - Laporan penjualan, Setoran Sinuhun, Setoran Sasono Wilopo, dan Setoran KGPH menampilkan total serta mendukung cetak dan ekspor Excel.
 - Ekspor semua laporan memakai layout dari workbook contoh.

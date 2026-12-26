@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['invoice_number', 'user_id', 'transaction_date', 'total_quantity', 'gross_amount', 'payment_status', 'notes'])]
+#[Fillable(['invoice_number', 'user_id', 'transaction_date', 'total_quantity', 'gross_amount', 'payment_status', 'notes', 'submission_token', 'receipt_token'])]
 class Sale extends Model
 {
     protected function casts(): array

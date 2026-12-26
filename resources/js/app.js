@@ -35,6 +35,27 @@ const bindExportDialogs = () => {
     });
 };
 
+const bindMethodDialog = () => {
+    const dialog = document.querySelector('[data-method-dialog]');
+    if (!dialog) return;
+
+    const methodInput = dialog.querySelector('[data-confirm-method-input]');
+    const methodLabel = dialog.querySelector('[data-confirm-method-label]');
+    const close = dialog.querySelector('[data-close-method-dialog]');
+
+    document.querySelectorAll('[data-open-method-confirm]').forEach((button) => {
+        button.addEventListener('click', () => {
+            methodInput.value = button.dataset.method;
+            methodLabel.textContent = button.dataset.methodLabel;
+            dialog.showModal();
+        });
+    });
+    close?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+};
+
 const bindLiveDashboard = () => {
     const initial = document.querySelector('#dashboard-live');
     if (!initial) return;
@@ -70,5 +91,6 @@ const bindLiveDashboard = () => {
 document.addEventListener('DOMContentLoaded', () => {
     bindAutoFilters();
     bindExportDialogs();
+    bindMethodDialog();
     bindLiveDashboard();
 });

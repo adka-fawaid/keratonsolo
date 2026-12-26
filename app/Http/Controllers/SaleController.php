@@ -8,6 +8,7 @@ use App\Models\TicketCategory;
 use App\Services\SaleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class SaleController extends Controller
@@ -30,14 +31,18 @@ class SaleController extends Controller
 
     public function create(): View
     {
-        return view('sales.form', ['sale' => null, 'categories' => TicketCategory::query()->where('is_active', true)->orderBy('id')->get()]);
+        return view('sales.form', [
+            'sale' => null,
+            'categories' => TicketCategory::query()->where('is_active', true)->orderBy('id')->get(),
+            'submissionToken' => old('submission_token', (string) Str::uuid()),
+        ]);
     }
 
     public function store(StoreSaleRequest $request, SaleService $service): RedirectResponse
     {
         $sale = $service->save($request->validated(), $request->user());
 
-        return redirect()->route('cashier.sales.index')->with('success', 'Transaksi '.$sale->invoice_number.' berhasil disimpan.');
+        return redirect()->route('cashier.sales.receipt', $sale);
     }
 
     public function edit(Sale $sale): View

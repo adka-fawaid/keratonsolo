@@ -24,6 +24,12 @@ class LoginController extends Controller
         ]);
         $credentials['is_active'] = true;
 
+        if (Auth::check() && Auth::validate($credentials)) {
+            Auth::logoutCurrentDevice();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages(['username' => 'Nama pengguna atau kata sandi tidak sesuai.']);
         }

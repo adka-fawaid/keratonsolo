@@ -39,7 +39,10 @@
         <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
             <div class="flex min-h-[76px] items-center justify-between gap-4 px-5 sm:px-8">
                 <div class="min-w-0"><p class="text-xs font-semibold uppercase tracking-[.16em] text-amber-700">Keraton Solo</p><h1 class="truncate text-xl font-semibold sm:text-2xl">@yield('title', 'Dashboard')</h1></div>
-                <form method="post" action="{{ route('logout') }}">@csrf<button class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Keluar</button></form>
+                <div class="flex shrink-0 items-center gap-2">
+                    <a href="{{ route('login') }}" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Ganti akun</a>
+                    <form method="post" action="{{ route('logout') }}">@csrf<button class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Keluar</button></form>
+                </div>
             </div>
             <nav class="flex gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2 text-xs lg:hidden">
                 @if (auth()->user()->isAdmin())

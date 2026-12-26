@@ -9,14 +9,13 @@ use App\Http\Controllers\FinancialSettingsController;
 use App\Http\Controllers\OperationalCostController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\TicketReceiptController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
 
-Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
-});
+Route::get('/login', [LoginController::class, 'create'])->name('login');
+Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
 
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
@@ -42,6 +41,7 @@ Route::prefix('kasir')->name('cashier.')->middleware(['auth', 'role:cashier'])->
     Route::get('/transaksi', [SaleController::class, 'index'])->name('sales.index');
     Route::get('/transaksi/tambah', [SaleController::class, 'create'])->name('sales.create');
     Route::post('/transaksi', [SaleController::class, 'store'])->name('sales.store');
+    Route::get('/transaksi/{sale}/tiket', [TicketReceiptController::class, 'show'])->name('sales.receipt');
     Route::get('/transaksi/{sale}/ubah', [SaleController::class, 'edit'])->name('sales.edit');
     Route::put('/transaksi/{sale}', [SaleController::class, 'update'])->name('sales.update');
 });

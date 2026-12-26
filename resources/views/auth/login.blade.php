@@ -16,6 +16,11 @@
                 <p class="text-sm font-semibold uppercase tracking-[.2em] text-amber-700">Keraton Solo</p>
                 <h2 class="mt-3 text-3xl font-semibold">Selamat datang</h2>
                 <p class="mt-2 text-sm text-slate-500">Masuk menggunakan akun administrasi atau kasir.</p>
+                @auth
+                    <div class="mt-5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+                        Browser ini sedang masuk sebagai <strong>{{ auth()->user()->name }}</strong>. Masukkan akun lain untuk berpindah akun di browser ini.
+                    </div>
+                @endauth
                 @if ($errors->any())<div class="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{{ $errors->first() }}</div>@endif
                 <form class="mt-8 space-y-5" method="post" action="{{ route('login.store') }}">
                     @csrf
